@@ -296,7 +296,11 @@ export function CompanyFilesPage() {
     try {
       const res = await replaceMutation.mutateAsync({ id: replaceTarget.id, file: replaceFile });
       setReplaceResult(res);
-      setToast(`${replaceTarget.name} replaced successfully`);
+      setToast(
+        res?.status === 'processing'
+          ? `${replaceTarget.name} upload started — processing in background`
+          : `${replaceTarget.name} replaced successfully`
+      );
     } catch (err) {
       setActionError(mapApiError(err));
     }
@@ -679,8 +683,17 @@ export function CompanyFilesPage() {
             {replaceResult ? (
               <div className="company-files-result-box company-files-result-box--success" role="status">
                 <div>
-                  <strong>Upload complete: </strong>
-                  {replaceResult.inserted} rows saved, {replaceResult.skipped} skipped.
+                  {replaceResult.status === 'processing' ? (
+                    <>
+                      <strong>Upload started: </strong>
+                      Processing rows in the background. Status will update automatically.
+                    </>
+                  ) : (
+                    <>
+                      <strong>Upload complete: </strong>
+                      {replaceResult.inserted} rows saved, {replaceResult.skipped} skipped.
+                    </>
+                  )}
                   {replaceResult.errors && replaceResult.errors.length > 0 && (
                     <div style={{ marginTop: '8px', fontSize: '12px' }}>
                       First errors:

@@ -8,6 +8,13 @@ export function useCompanyFiles(options = {}) {
     queryKey: COMPANY_FILES_QUERY_KEY,
     queryFn: ({ signal }) => listCompanyFiles({ signal }),
     retry: false,
+    refetchInterval: (query) => {
+      const files = query?.state?.data?.files;
+      if (Array.isArray(files) && files.some((f) => f.status === 'processing')) {
+        return 3000;
+      }
+      return false;
+    },
     ...options,
   });
 }
