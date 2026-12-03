@@ -650,11 +650,15 @@ export function CompanyFilesPage() {
             <p>
               Delete {deleteTarget.name}? Its {deleteTarget.rows} rows will be removed and the chatbot will stop answering from it. This can&apos;t be undone.
             </p>
+            {actionError && <ErrorBanner>{actionError}</ErrorBanner>}
             <div className="company-files-modal__actions">
               <button
                 type="button"
                 className="company-files-btn-secondary"
-                onClick={() => setDeleteTarget(null)}
+                onClick={() => {
+                  setActionError(null);
+                  setDeleteTarget(null);
+                }}
                 disabled={deleteMutation.isPending}
               >
                 Keep file
