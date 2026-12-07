@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { AuthContext } from '../../src/features/auth/AuthContext.jsx';
 import { useConversations } from '../../src/features/chat/hooks/useConversations.js';
 

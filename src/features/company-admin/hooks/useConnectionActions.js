@@ -9,7 +9,7 @@ import {
 } from '../../../api/v1/connections.api.js';
 import { CONNECTIONS_QUERY_KEY } from './useConnections.js';
 
-export function useConnectionActions(options = {}) {
+export function useConnectionActions() {
   const queryClient = useQueryClient();
 
   const accept = useMutation({

@@ -27,7 +27,7 @@ export function useImportDataPage() {
   const navigate = useNavigate();
   const urlDatasetKey = searchParams.get('dataset');
 
-  const { data: datasets = [], isLoading: isDatasetsLoading } = useDatasets();
+  const { data: datasets = [] } = useDatasets();
   const [selectedDatasetKey, setSelectedDatasetKey] = useState(urlDatasetKey || '');
   const [mode, setMode] = useState('upsert');
   const [file, setFile] = useState(null);

@@ -1,8 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen, act } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import React, { useState } from 'react';
 import { ChatWindow } from '../../src/features/chat/components/ChatWindow.jsx';
 import { ChatPage } from '../../src/features/chat/pages/ChatPage.jsx';
 import { AuthContext } from '../../src/features/auth/AuthContext.jsx';

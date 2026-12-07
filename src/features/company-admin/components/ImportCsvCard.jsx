@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import { TextField } from '../../../shared/components/TextField.jsx';
 import { Button } from '../../../shared/components/Button.jsx';
 import { useImportCompanyCsv } from '../hooks/useImportCompanyCsv.js';
-import { mapCsvImportError, readCsvHeaderRow, autoDetectCsvColumns } from '../mappers/errorMapper.js';
+import { mapCsvImportError, readCsvHeaderRow } from '../mappers/errorMapper.js';
 
 export function formatFileSize(bytes) {
   if (bytes == null || isNaN(bytes)) return '';

@@ -34,13 +34,11 @@ function footerText(footer, rows) {
 
 export function AnswerMessage({
   answer: rawAnswer,
-  messageId,
   onRetry,
   retryDisabled = false,
 }) {
   const answer = normalizeAnswer(rawAnswer);
   const rows = answer.table?.rows || [];
-  const columns = answer.table?.columns || [];
   const [skipped, setSkipped] = useState(false);
   const profilePrompt = answer.profilePrompt;
 

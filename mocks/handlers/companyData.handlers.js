@@ -53,7 +53,7 @@ export const companyDataHandlers = [
     return HttpResponse.json(mockDatasets);
   }),
 
-  http.get('*/v1/company/datasets/:dataset/template', ({ params, request }) => {
+  http.get('*/v1/company/datasets/:dataset/template', ({ params }) => {
     const dataset = mockDatasets.find((d) => d.key === params.dataset) || mockDatasets[0];
     const csvContent = `${dataset.required_columns.join(',')}\r\n`;
     return new HttpResponse(csvContent, {

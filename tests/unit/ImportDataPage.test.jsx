@@ -96,7 +96,6 @@ function renderImportDataPage({ initialEntry = '/admin/company-data/add' } = {})
 }
 
 describe('ImportDataPage', () => {
-  let fetchDatasetsSpy;
   let fetchImportPreviewSpy;
   let importDatasetSpy;
   let downloadDatasetTemplateSpy;
@@ -110,7 +109,7 @@ describe('ImportDataPage', () => {
       company_name: 'Acme Traders',
     };
 
-    fetchDatasetsSpy = vi.spyOn(companyDataApi, 'fetchDatasets').mockResolvedValue(mockDatasetsList);
+    vi.spyOn(companyDataApi, 'fetchDatasets').mockResolvedValue(mockDatasetsList);
     fetchImportPreviewSpy = vi.spyOn(companyDataApi, 'fetchImportPreview').mockResolvedValue(mockPreviewResponse);
     importDatasetSpy = vi.spyOn(companyDataApi, 'importDataset').mockResolvedValue({
       import_id: 'imp-1',

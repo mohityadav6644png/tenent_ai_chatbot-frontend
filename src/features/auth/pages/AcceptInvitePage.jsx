@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '../../../app/routes.constants.js';
 import { Button } from '../../../shared/components/Button.jsx';
 import { ErrorBanner } from '../../../shared/components/ErrorBanner.jsx';
 import { TextField } from '../../../shared/components/TextField.jsx';
-import { useAuth } from '../hooks/useAuth.js';
+import { AuthContext } from '../AuthContext.jsx';
 import * as authService from '../services/auth.service.js';
 
 export function AcceptInvitePage() {
@@ -12,12 +12,7 @@ export function AcceptInvitePage() {
   const token = (searchParams.get('token') || '').trim();
   const navigate = useNavigate();
 
-  let authContext = null;
-  try {
-    authContext = useAuth();
-  } catch {
-    // Graceful fallback if rendered outside AuthProvider
-  }
+  const authContext = useContext(AuthContext);
 
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');

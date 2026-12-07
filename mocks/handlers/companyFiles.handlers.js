@@ -99,7 +99,7 @@ export const companyFilesHandlers = [
     return HttpResponse.json(mockFileDetail);
   }),
 
-  http.patch('*/v1/company/files/:id', async ({ request, params }) => {
+  http.patch('*/v1/company/files/:id', async ({ request }) => {
     const body = await request.json().catch(() => ({}));
     if (body.name === 'Duplicate File') {
       return HttpResponse.json({ code: 'FILE_EXISTS', message: 'A file with this name already exists' }, { status: 409 });

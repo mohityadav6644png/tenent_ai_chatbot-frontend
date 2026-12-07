@@ -1,5 +1,5 @@
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { AuthContext } from '../../auth/AuthContext.jsx';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useAuth } from '../../auth/index.js';
 
 function createRecord(title = 'New chat') {
   return {
@@ -49,7 +49,7 @@ function saveStoredConversations(storageKey, convs) {
 }
 
 export function useConversations() {
-  const auth = useContext(AuthContext);
+  const auth = useAuth();
   const user = auth?.user || null;
   const storageKey = getStorageKey(user);
 

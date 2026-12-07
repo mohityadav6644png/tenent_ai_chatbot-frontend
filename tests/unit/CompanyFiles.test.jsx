@@ -83,7 +83,6 @@ describe('Company Files Feature', () => {
   let listSpy;
   let previewSpy;
   let createSpy;
-  let getDetailSpy;
   let patchSpy;
   let uploadSpy;
   let deleteSpy;
@@ -119,7 +118,7 @@ describe('Company Files Feature', () => {
       inserted: 98,
       skipped: 2,
     });
-    getDetailSpy = vi.spyOn(companyFilesApi, 'getCompanyFile').mockResolvedValue({
+    vi.spyOn(companyFilesApi, 'getCompanyFile').mockResolvedValue({
       id: 'file-1',
       name: 'Sales Directory',
       slug: 'sales_directory',

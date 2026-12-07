@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../../app/routes.constants.js';
-import { useAuth } from '../../auth/hooks/useAuth.js';
+import { useAuth } from '../../auth/index.js';
 import { AddRecordCard } from '../components/AddRecordCard.jsx';
 import { ImportCsvCard } from '../components/ImportCsvCard.jsx';
 import '../styles/company-data.css';
