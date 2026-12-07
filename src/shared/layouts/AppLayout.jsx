@@ -5,6 +5,7 @@ import { ROLES } from '../constants/roles.js';
 import { ROLE_NAV_ITEMS } from '../../config/permissions.js';
 import { useLayoutUser } from '../hooks/useLayoutUser.js';
 import { Button } from '../components/Button.jsx';
+import { DemoGuideButton } from '../components/DemoGuideButton.jsx';
 import { Pill } from '../components/Pill.jsx';
 
 const ROLE_LABELS = {
@@ -58,6 +59,7 @@ export function AppLayout() {
           ))}
         </nav>
         <div className="chat-sidebar__identity">
+          <DemoGuideButton className="demo-guide-trigger--sidebar" />
           <span className="chat-sidebar__name">{user?.name || 'Employee'}</span>
           <span className="chat-sidebar__role">{ROLE_LABELS[user?.role] || 'Employee'}</span>
           <Button className="chat-sidebar__logout" onClick={handleLogout}>Sign out</Button>

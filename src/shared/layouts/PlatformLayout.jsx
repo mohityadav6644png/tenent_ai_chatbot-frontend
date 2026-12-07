@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../app/routes.constants.js';
 import { useLayoutUser } from '../hooks/useLayoutUser.js';
 import { Button } from '../components/Button.jsx';
+import { DemoGuideButton } from '../components/DemoGuideButton.jsx';
 import './platform-layout.css';
 
 const PLATFORM_LINKS = [
@@ -44,6 +45,7 @@ export function PlatformLayout() {
           ))}
         </nav>
         <footer className="platform-identity">
+          <DemoGuideButton className="demo-guide-trigger--sidebar" />
           <strong>{user?.name || 'Platform owner'}</strong>
           <span>Platform owner</span>
           <Button className="platform-logout" onClick={handleLogout}>Log out</Button>

@@ -36,3 +36,25 @@ export const acceptInviteResponseSchema = z.object({
   message: z.string().optional(),
   success: z.boolean().optional(),
 });
+
+export const forgotPasswordRequestSchema = z.object({
+  email: z.string().trim().email('Enter a valid work email.').max(254),
+});
+
+export const resetPasswordRequestSchema = z.object({
+  token: z.string().trim().min(1, 'Reset token is required.'),
+  password: z.string().min(10, 'Password must be at least 10 characters long.').max(128),
+});
+
+export const verifyEmailRequestSchema = z.object({
+  token: z.string().trim().min(1, 'Verification token is required.'),
+});
+
+export const resendVerificationRequestSchema = z.object({
+  email: z.string().trim().email('Enter a valid work email.').max(254),
+});
+
+export const authMessageResponseSchema = z.object({
+  message: z.string(),
+  success: z.boolean().optional(),
+});

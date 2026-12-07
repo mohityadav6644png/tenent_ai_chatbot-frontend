@@ -5,10 +5,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthProvider } from '../../src/features/auth/AuthContext.jsx';
 import { LoginPage } from '../../src/features/auth/pages/LoginPage.jsx';
 import { HttpError } from '../../src/api/httpClient.js';
-import { login as loginApi } from '../../src/api/v1/auth.api.js';
+import { demoLoginRequest, login as loginApi } from '../../src/api/v1/auth.api.js';
 
 vi.mock('../../src/api/v1/auth.api.js', () => ({
   login: vi.fn(),
+  demoLoginRequest: vi.fn(),
   currentUserRequest: vi.fn(),
   logoutRequest: vi.fn(),
 }));
@@ -175,5 +176,24 @@ describe('LoginForm', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Too many attempts. Try again in a few minutes.',
     );
+  });
+
+  it('signs in via one-click Quick Demo Access button and navigates to role page', async () => {
+    demoLoginRequest.mockResolvedValue({
+      user: {
+        id: 'demo-company-admin-id',
+        email: 'companyadmin@example.com',
+        name: 'Ravi Singh',
+        role: 'company_admin',
+        company_name: 'Acme Traders',
+      },
+      access_token: 'demo-jwt-token',
+    });
+    renderLogin();
+
+    fireEvent.click(screen.getByRole('button', { name: /Company Admin/ }));
+
+    await screen.findByText('Users destination');
+    expect(demoLoginRequest).toHaveBeenCalledWith('company_admin');
   });
 });

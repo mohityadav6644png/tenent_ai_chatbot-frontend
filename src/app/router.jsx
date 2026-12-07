@@ -2,7 +2,13 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ROUTES } from './routes.constants.js';
 import { ProtectedRoute } from './guards/ProtectedRoute.jsx';
 import { RoleRoute } from './guards/RoleRoute.jsx';
-import { AcceptInvitePage, ForgotPasswordPage, LoginPage } from '../features/auth/index.js';
+import {
+  AcceptInvitePage,
+  ForgotPasswordPage,
+  LoginPage,
+  ResetPasswordPage,
+  VerifyEmailPage,
+} from '../features/auth/index.js';
 import { ChatPage } from '../features/chat/index.js';
 import {
   AddFilePage,
@@ -34,6 +40,8 @@ export function AppRouter() {
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
           <Route path={ROUTES.ACCEPT_INVITE} element={<AcceptInvitePage />} />
           <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
+          <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
+          <Route path={ROUTES.VERIFY_EMAIL} element={<VerifyEmailPage />} />
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN]} />}>

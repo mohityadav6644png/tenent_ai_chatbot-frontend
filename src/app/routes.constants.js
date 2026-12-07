@@ -3,6 +3,8 @@ export const ROUTES = Object.freeze({
   LOGIN: '/login',
   ACCEPT_INVITE: '/accept-invite',
   FORGOT_PASSWORD: '/forgot-password',
+  RESET_PASSWORD: '/reset-password',
+  VERIFY_EMAIL: '/verify-email',
   CHAT: '/chat',
   ADMIN_USERS: '/admin/users',
   COMPANY_USERS: '/admin/users',

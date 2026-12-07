@@ -1,1 +1,11 @@
-export { acceptInvite, getCurrentUser, login, logout } from '../hooks/authRequests.js';
+export {
+  acceptInvite,
+  demoLogin,
+  forgotPassword,
+  getCurrentUser,
+  login,
+  logout,
+  resendVerification,
+  resetPassword,
+  verifyEmail,
+} from '../hooks/authRequests.js';

@@ -8,6 +8,13 @@ const LOADING_STEPS = [
   'Fetching your data',
 ];
 
+const SAMPLE_PROMPTS = [
+  { tag: 'Lookup', text: 'What were total sales last month?' },
+  { tag: 'Cross-file', text: 'Compare sales orders and warehouse stock by product' },
+  { tag: 'Breakdown', text: 'Show top selling products by region' },
+  { tag: 'Inventory', text: 'Which products are below reorder threshold?' },
+];
+
 function LoadingMessage({ onStop }) {
   return (
     <div className="loading-message" role="status">
@@ -34,13 +41,39 @@ function LoadingMessage({ onStop }) {
   );
 }
 
-export function MessageList({ messages, onRetry, retryDisabled, onStop }) {
+export function MessageList({
+  messages,
+  onRetry,
+  retryDisabled,
+  onStop,
+  onSelectPrompt,
+  promptDisabled = false,
+}) {
   const listRef = useMessageList(messages);
 
   return (
     <ol className="chat-messages" aria-live="polite" ref={listRef}>
       {!messages.length && (
-        <li className="chat-empty-state">Ask a question to get started.</li>
+        <li className="chat-empty-state">
+          <p className="chat-empty-state__title">Ask a question to get started.</p>
+          <p className="chat-empty-state__sub">Try asking one of these pre-seeded Acme Traders questions:</p>
+          {onSelectPrompt && (
+            <div className="chat-sample-prompts" aria-label="Sample questions">
+              {SAMPLE_PROMPTS.map(({ tag, text }) => (
+                <button
+                  key={text}
+                  type="button"
+                  className="chat-sample-prompt"
+                  disabled={promptDisabled}
+                  onClick={() => onSelectPrompt(text)}
+                >
+                  <span className="chat-sample-prompt__tag">{tag}</span>
+                  <span>{text}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </li>
       )}
       {messages.map((message) => (
         <li className={`chat-message chat-message--${message.kind}`} key={message.id}>

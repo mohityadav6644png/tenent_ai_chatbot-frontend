@@ -1,3 +1,4 @@
+import { DemoGuideButton } from '../../../shared/components/DemoGuideButton.jsx';
 import { IconButton } from '../../../shared/components/IconButton.jsx';
 import { Pill } from '../../../shared/components/Pill.jsx';
 
@@ -15,6 +16,7 @@ export function ChatHeader({ title, onMenuClick, sidebarOpen = false }) {
         </svg>
       </IconButton>
       <h1>{title || 'New chat'}</h1>
+      <DemoGuideButton className="demo-guide-trigger--light" />
       <Pill className="read-only-pill">Read-only · your company data</Pill>
     </header>
   );

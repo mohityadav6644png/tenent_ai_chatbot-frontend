@@ -93,4 +93,16 @@ describe('ChatWindow', () => {
     await screen.findByText('Query stopped by user.');
     expect(abortSignal?.aborted).toBe(true);
   });
+
+  it('sends a sample prompt when clicked in the empty state', async () => {
+    sendQuery.mockResolvedValueOnce(response('Total sales were 63,240'));
+    renderChat();
+
+    fireEvent.click(screen.getByRole('button', { name: /What were total sales last month\?/ }));
+
+    await screen.findByText('Total sales were 63,240');
+    expect(sendQuery).toHaveBeenCalledWith(expect.objectContaining({
+      question: 'What were total sales last month?',
+    }));
+  });
 });

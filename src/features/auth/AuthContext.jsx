@@ -47,6 +47,12 @@ export function AuthProvider({ children }) {
         setIsLoading(false);
         return signedInUser;
       },
+      demoLogin: async (role) => {
+        const signedInUser = await authService.demoLogin(role);
+        setUser(signedInUser);
+        setIsLoading(false);
+        return signedInUser;
+      },
       acceptInvite: async (payload) => {
         const activatedUser = await authService.acceptInvite(payload);
         setUser(activatedUser);

@@ -29,6 +29,8 @@ export function ChatWindow({
         onRetry={retryMessage}
         retryDisabled={sendQuery.isPending || isRateLimited}
         onStop={stopQuery}
+        onSelectPrompt={(question) => void submitQuestion(question)}
+        promptDisabled={sendQuery.isPending || isRateLimited}
       />
       <SuggestionChips
         suggestions={messages.at(-1)?.answer?.followUps}
