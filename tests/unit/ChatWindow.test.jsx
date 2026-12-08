@@ -95,14 +95,14 @@ describe('ChatWindow', () => {
   });
 
   it('sends a sample prompt when clicked in the empty state', async () => {
-    sendQuery.mockResolvedValueOnce(response('Total sales were 63,240'));
+    sendQuery.mockResolvedValueOnce(response('Students by class summary'));
     renderChat();
 
-    fireEvent.click(screen.getByRole('button', { name: /What were total sales last month\?/ }));
+    fireEvent.click(screen.getByRole('button', { name: /How many students are in each class\?/ }));
 
-    await screen.findByText('Total sales were 63,240');
+    await screen.findByText('Students by class summary');
     expect(sendQuery).toHaveBeenCalledWith(expect.objectContaining({
-      question: 'What were total sales last month?',
+      question: 'How many students are in each class?',
     }));
   });
 });

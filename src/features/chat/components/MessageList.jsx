@@ -9,10 +9,10 @@ const LOADING_STEPS = [
 ];
 
 const SAMPLE_PROMPTS = [
-  { tag: 'Lookup', text: 'What were total sales last month?' },
-  { tag: 'Cross-file', text: 'Compare sales orders and warehouse stock by product' },
-  { tag: 'Breakdown', text: 'Show top selling products by region' },
-  { tag: 'Inventory', text: 'Which products are below reorder threshold?' },
+  { tag: 'Students', text: 'How many students are in each class?' },
+  { tag: 'Cross-file', text: 'What is the average marks by fee status?' },
+  { tag: 'Exam marks', text: 'What is the average marks in each subject?' },
+  { tag: 'Fees', text: 'Show pending fee by class' },
 ];
 
 function LoadingMessage({ onStop }) {
@@ -56,7 +56,7 @@ export function MessageList({
       {!messages.length && (
         <li className="chat-empty-state">
           <p className="chat-empty-state__title">Ask a question to get started.</p>
-          <p className="chat-empty-state__sub">Try asking one of these pre-seeded Acme Traders questions:</p>
+          <p className="chat-empty-state__sub">Try asking one of these pre-seeded BrightPath Academy questions:</p>
           {onSelectPrompt && (
             <div className="chat-sample-prompts" aria-label="Sample questions">
               {SAMPLE_PROMPTS.map(({ tag, text }) => (

@@ -19,8 +19,6 @@ import { clearAuthToken, setAuthToken } from '../../../api/httpClient.js';
 import {
   DEMO_CREDENTIALS,
   DEMO_USER,
-  DEMO_SUPER_ADMIN_CREDENTIALS,
-  DEMO_SUPER_ADMIN_USER,
   DEMO_COMPANY_ADMIN_CREDENTIALS,
   DEMO_COMPANY_ADMIN_USER,
   getDemoUser,
@@ -29,7 +27,6 @@ import {
 const DEMO_CREDENTIALS_BY_ROLE = {
   employee: DEMO_CREDENTIALS,
   company_admin: DEMO_COMPANY_ADMIN_CREDENTIALS,
-  super_admin: DEMO_SUPER_ADMIN_CREDENTIALS,
 };
 
 export async function login(credentials) {
@@ -69,7 +66,7 @@ export async function getCurrentUser() {
 
 export const logout = async (user) => {
   try {
-    if (![DEMO_USER.id, DEMO_SUPER_ADMIN_USER.id, DEMO_COMPANY_ADMIN_USER.id].includes(user?.id)) {
+    if (![DEMO_USER.id, DEMO_COMPANY_ADMIN_USER.id].includes(user?.id)) {
       await logoutRequest();
     }
   } finally {

@@ -20,7 +20,7 @@ export function InviteUserForm() {
 
   const fields = [
     { name: 'name', component: TextField, label: 'Full name', placeholder: 'e.g. Meera Nair', autoComplete: 'off', maxLength: 80 },
-    { name: 'email', component: TextField, label: 'Email', type: 'email', placeholder: 'meera@acme.in', autoComplete: 'off', maxLength: 254 },
+    { name: 'email', component: TextField, label: 'Email', type: 'email', placeholder: 'meera@brightpath.in', autoComplete: 'off', maxLength: 254 },
     { name: 'role', component: SelectField, label: 'Role', options: INVITE_ROLES, helperText: values.role === 'admin' ? 'Admins can invite and deactivate users in your company.' : undefined },
   ];
 

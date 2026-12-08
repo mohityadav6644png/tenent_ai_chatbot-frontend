@@ -4,19 +4,15 @@ import { Modal } from './Modal.jsx';
 const GUIDE_STEPS = [
   {
     title: '1. Ask the AI Chatbot',
-    detail: 'Click a sample prompt or type your own question. Try follow-ups like "Break that down by region" or cross-file questions across Sales Orders and Warehouse Stock.',
+    detail: 'Click a sample prompt or type your own question. Try follow-ups like "What about only Class 10?" or cross-file questions across Exam Marks and Students.',
   },
   {
     title: '2. Manage Data & Connections (Company Admin)',
-    detail: 'Open Company Data to inspect pre-seeded CSV datasets, view active SKU File Connections, or upload a new CSV file to test ingestion.',
+    detail: 'Open Company Data to inspect pre-seeded BrightPath Academy CSV datasets (Students, Exam Marks, Teachers), view active File Connections, or upload a new CSV file to test ingestion.',
   },
   {
     title: '3. Scheduled Reports & Team (Company Admin)',
     detail: 'Visit Reports to pause or resume automated analytics reports, and Users to review team members and pending invites.',
-  },
-  {
-    title: '4. Platform Console (Platform Admin)',
-    detail: 'Sign out and click Platform Admin on the login page to inspect multi-tenant usage, System Health diagnostics, and Audit Logs.',
   },
 ];
 
@@ -36,7 +32,7 @@ export function DemoGuideButton({ className = '' }) {
         <Modal title="Interactive Demo Guide" onClose={() => setOpen(false)}>
           <div className="demo-guide-modal">
             <p className="demo-guide-modal__intro">
-              Explore all roles end-to-end using the pre-seeded <strong>Acme Traders</strong> workspace.
+              Explore all roles end-to-end using the pre-seeded <strong>BrightPath Academy</strong> workspace.
             </p>
             <ol className="demo-guide-modal__steps">
               {GUIDE_STEPS.map((step) => (

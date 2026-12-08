@@ -11,7 +11,8 @@ describe('DemoGuideButton', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(screen.getByText('Interactive Demo Guide')).toBeInTheDocument();
     expect(screen.getByText('1. Ask the AI Chatbot')).toBeInTheDocument();
-    expect(screen.getByText('4. Platform Console (Platform Admin)')).toBeInTheDocument();
+    expect(screen.getByText('3. Scheduled Reports & Team (Company Admin)')).toBeInTheDocument();
+    expect(screen.queryByText('4. Platform Console (Platform Admin)')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

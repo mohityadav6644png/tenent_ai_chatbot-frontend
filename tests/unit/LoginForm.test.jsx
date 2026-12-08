@@ -77,29 +77,12 @@ describe('LoginForm', () => {
     expect(loginApi).not.toHaveBeenCalled();
   });
 
-  it('authenticates the development super admin demo account with the backend', async () => {
-    loginApi.mockResolvedValue({
-      user: {
-        id: 'backend-super-admin',
-        email: 'superadmin@example.com',
-        name: 'Demo Super Admin',
-        role: 'super_admin',
-      },
-    });
+  it('does not expose a Platform Admin Quick Demo Access button', () => {
     renderLogin();
-    fireEvent.change(screen.getByLabelText('Work email'), {
-      target: { value: 'superadmin@example.com' },
-    });
-    fireEvent.change(screen.getByLabelText('Password'), {
-      target: { value: 'SuperAdmin123!' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 
-    await screen.findByText('Tenants destination');
-    expect(loginApi).toHaveBeenCalledWith({
-      email: 'superadmin@example.com',
-      password: 'SuperAdmin123!',
-    });
+    expect(screen.getByRole('button', { name: /Company User/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Company Admin/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Platform Admin/ })).not.toBeInTheDocument();
   });
 
   it('accepts the development company admin demo account and opens Users', async () => {
@@ -183,9 +166,9 @@ describe('LoginForm', () => {
       user: {
         id: 'demo-company-admin-id',
         email: 'companyadmin@example.com',
-        name: 'Ravi Singh',
+        name: 'School Admin',
         role: 'company_admin',
-        company_name: 'Acme Traders',
+        company_name: 'BrightPath Academy',
       },
       access_token: 'demo-jwt-token',
     });

@@ -18,11 +18,6 @@ const DEMO_ROLES = [
     title: 'Company Admin',
     description: 'CSV upload, file connections & reports',
   },
-  {
-    role: 'super_admin',
-    title: 'Platform Admin',
-    description: 'Tenants, system health & audit log',
-  },
 ];
 
 export function LoginForm() {
@@ -129,7 +124,7 @@ export function LoginForm() {
         <section className="demo-login-panel" aria-label="Quick Demo Access">
           <div className="demo-login-panel__header">
             <h2>Quick Demo Access</h2>
-            <p>One-click sign-in with pre-seeded Acme Traders data — no registration needed.</p>
+            <p>One-click sign-in with pre-seeded BrightPath Academy data — no registration needed.</p>
           </div>
           <div className="demo-login-grid">
             {DEMO_ROLES.map(({ role, title, description }) => {
